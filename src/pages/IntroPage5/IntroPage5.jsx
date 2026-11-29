@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
 import "./IntroPage5.css";
@@ -31,6 +32,37 @@ function IntroPage5({ onNext }) {
   const [finished, setFinished] = useState(false);
   const [imageError, setImageError] = useState(false);
 
+  const audioRef = useRef(null);
+
+  // BACKGROUND MUSIC
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    audio.volume = 0.65;
+    audio.loop = true;
+
+    const playMusic = () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      }
+    };
+
+    // Try automatic playback
+    playMusic();
+
+    // Retry when the visitor interacts with the page
+    window.addEventListener("pointerdown", playMusic);
+    window.addEventListener("keydown", playMusic);
+
+    return () => {
+      window.removeEventListener("pointerdown", playMusic);
+      window.removeEventListener("keydown", playMusic);
+      audio.pause();
+    };
+  }, []);
+
   useEffect(() => {
     if (finished) return;
 
@@ -50,6 +82,16 @@ function IntroPage5({ onNext }) {
 
   return (
     <main className="intro5-screen">
+
+      {/* BACKGROUND MUSIC */}
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}music/background-music11.mp3`}
+        autoPlay
+        loop
+        preload="auto"
+      />
+
       <div className="intro5-stars" aria-hidden="true">
         {Array.from({ length: 45 }).map((_, index) => (
           <span

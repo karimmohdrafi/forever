@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./FinalLoveNote.css";
 
-const MUSIC_PATH = "/music/background-music10.mp3";
+const MUSIC_PATH = "/music/background-music14.mp3";
 
 function FinalLoveNote() {
   const [showBoard, setShowBoard] = useState(false);

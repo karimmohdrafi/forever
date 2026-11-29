@@ -1,243 +1,224 @@
 
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import "./IntroPage2.css";
 
-function IntroPage2({ onNext }) {
-  const [awakened, setAwakened] = useState(false);
-  const [showName, setShowName] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+const credits = [
+  {
+    id: 1,
+    text: "Some people are born to be special...",
+    type: "emotional",
+  },
+  {
+    id: 2,
+    text: "A little drama, a little attitude...",
+    type: "funny",
+  },
+  {
+    id: 3,
+    text: "Sometimes cute, sometimes dangerous... Especially when angry! 😂",
+    type: "funny",
+  },
+  {
+    id: 4,
+    text: "A heart that cares more than it shows...",
+    type: "emotional",
+  },
+  {
+    id: 5,
+    text: "Someone who makes even simple moments beautiful.",
+    type: "special",
+  },
+  {
+    id: 6,
+    text: "Maybe you don't see it, but you are stronger than you think.",
+    type: "motivation",
+  },
+  {
+    id: 7,
+    text: "You've faced things silently and still found a reason to smile.",
+    type: "emotional",
+  },
+  {
+    id: 8,
+    text: "Never underestimate the magic you carry within you.",
+    type: "motivation",
+  },
+  {
+    id: 9,
+    text: "Keep believing in yourself. Your best chapters are still waiting.",
+    type: "motivation",
+  },
+  {
+    id: 10,
+    text: "The world is waiting to see the beautiful things you'll become.",
+    type: "final-credit",
+  },
+];
 
+function IntroPage2({ onNext, onContinue }) {
+  const [currentCredit, setCurrentCredit] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const audioRef = useRef(null);
+
+  const nextPage = onNext || onContinue;
+
+  // Background music
   useEffect(() => {
-    if (!awakened) return;
+    const audio = audioRef.current;
 
-    const timer = setTimeout(() => {
-      setShowName(true);
-    }, 1800);
+    if (!audio) return;
 
-    return () => clearTimeout(timer);
-  }, [awakened]);
+    audio.volume = 0.65;
+    audio.loop = true;
 
-  const awakenMirror = () => {
-    if (awakened) return;
-    setAwakened(true);
-  };
+    const startMusic = () => {
+      audio.play().catch(() => {
+        // Browser autoplay restrictions may require user interaction.
+      });
+    };
 
-  const continueStory = () => {
-    if (leaving) return;
+    startMusic();
 
-    setLeaving(true);
+    // Retry when the user first interacts with the page.
+    const retryMusic = () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      }
+    };
 
-    setTimeout(() => {
-      if (onNext) onNext();
-    }, 1500);
+    window.addEventListener("pointerdown", retryMusic);
+    window.addEventListener("keydown", retryMusic);
+
+    return () => {
+      window.removeEventListener("pointerdown", retryMusic);
+      window.removeEventListener("keydown", retryMusic);
+      audio.pause();
+    };
+  }, []);
+
+  // Every credit stays on screen for exactly 3 seconds.
+  useEffect(() => {
+    if (finished) return;
+
+    const timer = setInterval(() => {
+      setCurrentCredit((previous) => {
+        if (previous >= credits.length - 1) {
+          clearInterval(timer);
+          setFinished(true);
+          return previous;
+        }
+
+        return previous + 1;
+      });
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [finished]);
+
+  const handleLetsGo = () => {
+    const audio = audioRef.current;
+
+    if (audio && audio.paused) {
+      audio.play().catch(() => {});
+    }
+
+    if (nextPage) {
+      nextPage();
+    }
   };
 
   return (
-    <main
-      className={`intro2 ${awakened ? "awakened" : ""} ${
-        leaving ? "leaving" : ""
-      }`}
-    >
-      {/* BACKGROUND PARTICLES */}
-      <div className="intro2-particles">
+    <main className="intro2-page">
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}music/background-music12.mp3`}
+        autoPlay
+        loop
+        preload="auto"
+      />
+
+      {/* Cinematic background */}
+      <div className="intro2-background">
+        <div className="intro2-grain" />
+
+        <div className="intro2-glow intro2-glow-one" />
+        <div className="intro2-glow intro2-glow-two" />
+
         {Array.from({ length: 35 }).map((_, index) => (
-          <span key={index} />
+          <span
+            className="intro2-particle"
+            key={index}
+            style={{
+              left: `${(index * 37 + 11) % 100}%`,
+              top: `${(index * 53 + 7) % 100}%`,
+              animationDelay: `${(index % 8) * 0.7}s`,
+              animationDuration: `${5 + (index % 5)}s`,
+            }}
+          />
         ))}
       </div>
 
-      {/* LEFT SIDE MIRROR */}
-      <section className="intro2-left">
-        <div className="mirror-scene">
+      {/* Credit sequence */}
+      <section className="intro2-content">
+        {!finished ? (
+          <div
+            className={`intro2-credit intro2-${credits[currentCredit].type}`}
+            key={currentCredit}
+          >
+            <span className="intro2-credit-number">
+              {String(currentCredit + 1).padStart(2, "0")}
+            </span>
 
-          <div className="mirror-stand" />
+            <div className="intro2-line" />
 
-          <div className="mirror-frame">
+            <h1>{credits[currentCredit].text}</h1>
 
-            <div className="mirror-ornament mirror-crown">
-              ♛
-            </div>
+            <div className="intro2-line intro2-line-bottom" />
+          </div>
+        ) : (
+          <div className="intro2-ending">
+            <span className="intro2-ending-small">
+              YOUR NEXT CHAPTER STARTS NOW
+            </span>
 
-            {/* MIRROR GLASS */}
-            <div className="mirror-glass">
+            <h1>LET'S GO</h1>
 
-              {/* PALACE REFLECTION */}
-              <div className="mirror-reflection">
+            <div className="intro2-ending-star">✦</div>
 
-                <div className="reflection-sky" />
+            <button
+              className="intro2-letsgo-button"
+              onClick={handleLetsGo}
+            >
+              PADA BEY
+              <span>→</span>
+            </button>
+          </div>
+        )}
+      </section>
 
-                <div className="reflection-palace">
-                  <div className="reflection-tower left" />
-                  <div className="reflection-tower right" />
-                </div>
+      {/* Progress indicator */}
+      {!finished && (
+        <div className="intro2-progress">
+          <span>
+            {String(currentCredit + 1).padStart(2, "0")}
+          </span>
 
-                <div className="reflection-garden" />
-
-                {/* WATER RIPPLES */}
-                <div className="mirror-ripple" />
-                <div className="mirror-ripple" />
-                <div className="mirror-ripple" />
-
-              </div>
-
-              {/* MIRROR STARS */}
-              <div className="mirror-stars">
-                {Array.from({ length: 12 }).map((_, index) => (
-                  <span key={index}>✦</span>
-                ))}
-              </div>
-
-              {/* GLASS SHINE */}
-              <div className="mirror-shine" />
-
-              {/* MIRROR MESSAGE */}
-              <div className="mirror-message">
-                <span className="mirror-message-small">
-                  A MAGICAL REFLECTION
-                </span>
-                <span className="mirror-message-icon">✧</span>
-                <span className="mirror-message-text">
-                  Your story
-                  <br />
-                  begins here
-                </span>
-              </div>
-
-            </div>
-
-            <div className="mirror-ornament mirror-bottom-ornament">
-              ❧
-            </div>
-
+          <div className="intro2-progress-track">
+            <div
+              className="intro2-progress-fill"
+              style={{
+                width: `${((currentCredit + 1) / credits.length) * 100}%`,
+              }}
+            />
           </div>
 
-          <div className="mirror-base" />
-
-          {/* FLOATING DECORATIONS */}
-          <span className="mirror-side-star star-one">✧</span>
-          <span className="mirror-side-star star-two">✦</span>
-          <span className="mirror-side-star star-three">✧</span>
-
+          <span>10</span>
         </div>
-      </section>
+      )}
 
-      {/* RIGHT SIDE CONTENT */}
-      <section className="intro2-right">
-
-        <div className="intro2-eyebrow">
-          <Sparkles size={15} />
-          <span>THE ROYAL SECRET</span>
-          <Sparkles size={15} />
-        </div>
-
-        <h1 className="intro2-title">
-          The Princess's
-          <span>Secret Mirror</span>
-        </h1>
-
-        <div className="intro2-divider">
-          <span>✦</span>
-        </div>
-
-        <AnimatePresence mode="wait">
-          {!awakened ? (
-            <motion.div
-              className="intro2-content"
-              key="initial"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.7 }}
-            >
-              <p className="intro2-description">
-                Beyond this mirror lies a world filled with
-                <strong> magic, beauty and wonder.</strong>
-                <br /><br />
-                They say every princess has a little magic
-                of her own. Perhaps this mirror is waiting
-                to reveal yours.
-              </p>
-
-              <button
-                className="intro2-button"
-                onClick={awakenMirror}
-              >
-                <span>AWAKEN THE MAGIC</span>
-                <Sparkles size={16} />
-              </button>
-            </motion.div>
-          ) : (
-            <motion.div
-              className="intro2-content"
-              key="awakened"
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9 }}
-            >
-              <p className="intro2-description">
-                The mirror has awakened...
-                <br />
-                A beautiful soul is about to be revealed.
-              </p>
-
-              {showName && (
-                <motion.div
-                  className="intro2-name-wrapper"
-                  initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  transition={{ duration: 1.2 }}
-                >
-                  <div className="intro2-name">
-                    Venkata Naga Durga
-                  </div>
-
-                  <div className="intro2-name-caption">
-                    OUR BEAUTIFUL PRINCESS
-                  </div>
-
-                  <motion.button
-                    className="intro2-button"
-                    onClick={continueStory}
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <span>REVEAL MY STORY</span>
-                    <ArrowRight size={17} />
-                  </motion.button>
-                </motion.div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="intro2-footer">
-          A LITTLE MAGIC IS WAITING FOR YOU
-        </div>
-
-      </section>
-
-      {/* TRANSITION OVERLAY */}
-      <AnimatePresence>
-        {leaving && (
-          <motion.div
-            className="intro2-transition"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.3 }}
-          >
-            <motion.div
-              className="intro2-transition-star"
-              initial={{ scale: 0, rotate: 0 }}
-              animate={{ scale: 25, rotate: 180 }}
-              transition={{ duration: 1.4 }}
-            >
-              ✦
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+      <div className="intro2-footer">
+        A LITTLE STORY ABOUT SOMEONE SPECIAL
+      </div>
     </main>
   );
 }

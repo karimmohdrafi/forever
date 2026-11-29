@@ -5,7 +5,7 @@ import { Sparkles, Heart, ArrowRight } from "lucide-react";
 import "./Welcome.css";
 
 // Vite deployment-safe public music path
-const BACKGROUND_MUSIC = `${import.meta.env.BASE_URL}music/background-music.mp3`;
+const BACKGROUND_MUSIC = `${import.meta.env.BASE_URL}music/background-music10.mp3`;
 
 /* =========================================
    ANIMATED FEMALE SIDE PROFILE
