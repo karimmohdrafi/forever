@@ -13,6 +13,7 @@ import IntroPage7 from "./pages/IntroPage7/IntroPage7";
 // MAIN PAGES
 import Welcome from "./pages/Welcome/Welcome";
 import BirthdayPortal from "./pages/BirthdayPortal/BirthdayPortal";
+import BirthdayCountdown from "./pages/BirthdayCountdown/BirthdayCountdown";
 import BirthdayWelcome from "./pages/BirthdayWelcome/BirthdayWelcome";
 import LittleThings from "./pages/LittleThings/LittleThings";
 import FlowerGarden from "./pages/FlowerGarden/FlowerGarden";
@@ -67,7 +68,7 @@ function App() {
       page = <Welcome {...next(3)} />;
       break;
 
-    // STEP 4
+    // STEP 4 - BIRTHDAY PORTAL
     case 3:
       page = (
         <BirthdayPortal
@@ -78,93 +79,98 @@ function App() {
       );
       break;
 
-    // STEP 5
+    // STEP 5 - BIRTHDAY COUNTDOWN
     case 4:
-      page = <BirthdayWelcome {...next(5)} />;
+      page = <BirthdayCountdown {...next(5)} />;
       break;
 
-    // STEP 6
+    // STEP 6 - BIRTHDAY WELCOME
     case 5:
-      page = <LittleThings {...next(6)} />;
+      page = <BirthdayWelcome {...next(6)} />;
       break;
 
     // STEP 7
     case 6:
-      page = <FlowerGarden {...next(7)} />;
+      page = <LittleThings {...next(7)} />;
       break;
 
     // STEP 8
     case 7:
-      page = <Step16 {...next(8)} />;
+      page = <FlowerGarden {...next(8)} />;
       break;
 
     // STEP 9
     case 8:
-      page = <MemoryPuzzle onNext={() => goToStep(9)} />;
+      page = <Step16 {...next(9)} />;
       break;
 
     // STEP 10
     case 9:
-      page = <FirstMemory {...next(10)} />;
+      page = <MemoryPuzzle onNext={() => goToStep(10)} />;
       break;
 
     // STEP 11
     case 10:
-      page = <HeartLetter onNext={() => goToStep(11)} />;
+      page = <FirstMemory {...next(11)} />;
       break;
 
     // STEP 12
     case 11:
-      page = <Step16 {...next(12)} />;
+      page = <HeartLetter onNext={() => goToStep(12)} />;
       break;
 
     // STEP 13
     case 12:
-      page = <BeautifulTimeline {...next(13)} />;
+      page = <Step16 {...next(13)} />;
       break;
 
     // STEP 14
     case 13:
-      page = <Step16 {...next(14)} />;
+      page = <BeautifulTimeline {...next(14)} />;
       break;
 
     // STEP 15
     case 14:
-      page = <IntroPage6 {...next(15)} />;
+      page = <Step16 {...next(15)} />;
       break;
 
     // STEP 16
     case 15:
-      page = <IntroPage7 {...next(16)} />;
+      page = <IntroPage6 {...next(16)} />;
       break;
 
     // STEP 17
     case 16:
-      page = <GiftThatWaits {...next(17)} />;
+      page = <IntroPage7 {...next(17)} />;
       break;
 
     // STEP 18
     case 17:
-      page = <IntroPage4 {...next(18)} />;
+      page = <GiftThatWaits {...next(18)} />;
       break;
 
     // STEP 19
     case 18:
-      page = <BirthdayWishStar {...next(19)} />;
+      page = <IntroPage4 {...next(19)} />;
       break;
 
     // STEP 20
     case 19:
-      page = <IntroPage5 onNext={() => goToStep(20)} />;
+      page = <BirthdayWishStar {...next(20)} />;
       break;
 
     // STEP 21
     case 20:
-      page = <IntroPage3 {...next(21)} />;
+      page = <IntroPage5 onNext={() => goToStep(21)} />;
       break;
 
-    // STEP 22 - FINAL PAGE
+    // STEP 22
     case 21:
+      page = <IntroPage3 {...next(22)} />;
+      break;
+
+    // STEP 23 - FINAL PAGE
+    case 22:
       page = <FinalLoveNote />;
       break;
 
