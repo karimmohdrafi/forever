@@ -1,0 +1,139 @@
+
+.hype-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+}
+
+.hype-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.hype-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35),
+    transparent 35%,
+    transparent 65%,
+    rgba(0, 0, 0, 0.45)
+  );
+  pointer-events: none;
+}
+
+.hype-title {
+  text-align: center;
+  animation: hype-title-in 1.2s ease both;
+}
+
+.hype-label {
+  display: block;
+  color: #e9c99b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 8px;
+  margin-bottom: 8px;
+}
+
+.hype-title h1 {
+  margin: 0;
+  font-family: "Italiana", serif;
+  font-size: clamp(80px, 18vw, 220px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: 12px;
+  color: #fff;
+  text-shadow: 0 0 45px rgba(255, 255, 255, 0.25);
+}
+
+.hype-subtitle {
+  display: block;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.hype-skip {
+  position: absolute;
+  right: 30px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+.hype-skip:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #e9c99b;
+  transform: translateY(-2px);
+}
+
+.hype-skip span {
+  font-size: 16px;
+}
+
+@keyframes hype-title-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hype-title h1 {
+    font-size: 25vw;
+    letter-spacing: 5px;
+  }
+
+  .hype-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+  }
+
+  .hype-subtitle {
+    max-width: 250px;
+    margin: 14px auto 0;
+    font-size: 8px;
+    line-height: 1.8;
+    letter-spacing: 2px;
+  }
+
+  .hype-skip {
+    right: 16px;
+    bottom: 18px;
+    padding: 10px 14px;
+    font-size: 9px;
+  }
+}
