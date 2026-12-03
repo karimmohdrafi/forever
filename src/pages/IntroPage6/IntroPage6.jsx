@@ -151,10 +151,10 @@ function IntroPage6({ onNext, onContinue }) {
 
           <div className="intro6-photo-caption">
             <span className="intro6-caption-script">
-              Forever in your heart
+              Nakka Venkata Sowjanya
             </span>
             <span className="intro6-caption-name">
-              SOWJANYA
+              Forever in your heart
             </span>
           </div>
 

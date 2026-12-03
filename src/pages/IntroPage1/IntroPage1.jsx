@@ -269,7 +269,7 @@ function IntroPage1({ onNext }) {
           disabled={!showWelcome || entering}
         >
           <span className="button-flower">✿</span>
-          ENTER THE GARDEN
+          ENTER THE UNIVERSE
           <span className="button-arrow">→</span>
         </button>
 

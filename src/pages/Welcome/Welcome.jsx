@@ -378,7 +378,7 @@ function Welcome({ onNext }) {
               whileTap={{ scale: 0.96 }}
             >
               <Sparkles size={17} />
-              Begin Our Journey
+              LET'S SEE MAGIC
               <ArrowRight size={17} />
             </motion.button>
           )}

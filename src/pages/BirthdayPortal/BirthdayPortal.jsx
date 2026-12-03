@@ -318,13 +318,13 @@ function BirthdayPortal({ onUnlock, onBack }) {
                   <Heart size={38} fill="currentColor" />
                 </motion.div>
 
-                <span className="portal-center-text">HER</span>
+                {/* <span className="portal-center-text">HER</span>
                 <span className="portal-center-title">
                   Birthday
                 </span>
                 <span className="portal-center-subtitle">
                   UNIVERSE
-                </span>
+                </span> */}
               </div>
             </div>
           </motion.div>
@@ -351,13 +351,13 @@ function BirthdayPortal({ onUnlock, onBack }) {
               <h1 className="portal-heading">
                 A Birthday
                 <span> Portal </span>
-              </h1>
+              </h1><br/>
 
-              <p className="portal-description">
+              {/* <p className="portal-description">
                 Every beautiful story has a special beginning.
                 Draw the secret pattern to unlock a little
                 universe created just for you.
-              </p>
+              </p> */}
 
               <div
                 className={`birthday-form ${
@@ -534,7 +534,7 @@ function BirthdayPortal({ onUnlock, onBack }) {
 
       <div className="portal-footer">
         <Flower2 size={13} />
-        <span>HER UNIVERSE · MADE WITH LOVE</span>
+        {/* <span>HER UNIVERSE · MADE WITH LOVE</span> */}
         <Flower2 size={13} />
       </div>
     </main>

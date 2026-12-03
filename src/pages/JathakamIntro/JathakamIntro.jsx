@@ -44,10 +44,10 @@ function JathakamIntro({ onContinue, onBack }) {
             <span>tell her story...</span>
           </h1>
 
-          <p className="ji-subtitle">
+          {/* <p className="ji-subtitle">
             Let's take a moment to know the beautiful soul
             behind this little universe.
-          </p>
+          </p> */}
         </header>
 
         <div className="ji-profile">
@@ -134,9 +134,9 @@ function JathakamIntro({ onContinue, onBack }) {
           </button>
         )}
 
-        <div className="ji-footer">
+        {/* <div className="ji-footer">
           MADE WITH A LITTLE MAGIC <span>✦</span>
-        </div>
+        </div> */}
       </div>
     </section>
   );

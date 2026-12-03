@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Sparkles,
@@ -11,6 +11,8 @@ import {
   Clock3,
 } from "lucide-react";
 import "./IntroPage3.css";
+
+const BACKGROUND_MUSIC = `${import.meta.env.BASE_URL}music/intro-music.mp3`;
 
 const navagraha = [
   { name: "Surya", symbol: "☉", sign: "Vrischika", house: "5th House", degree: "27°02′" },
@@ -296,9 +298,39 @@ function CelestialUniverse() {
 
 function IntroPage3({ onNext, onContinue }) {
   const handleContinue = onContinue || onNext;
+  const audioRef = useRef(null);
+
+  // Background music: autoplay attempt + loop
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.loop = true;
+    audio.volume = 0.5;
+
+    const playMusic = () => {
+      audio.play().catch(() => {
+        // Most browsers block autoplay until the visitor interacts.
+      });
+    };
+
+    playMusic();
+
+    // Retry after the visitor's first interaction if autoplay was blocked.
+    window.addEventListener("pointerdown", playMusic, { once: true });
+    window.addEventListener("keydown", playMusic, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", playMusic);
+      window.removeEventListener("keydown", playMusic);
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, []);
 
   return (
     <main className="intro3-page">
+      <audio ref={audioRef} src={BACKGROUND_MUSIC} preload="auto" loop />
       <div className="i3-background">
         <div className="i3-nebula i3-nebula-one" />
         <div className="i3-nebula i3-nebula-two" />
