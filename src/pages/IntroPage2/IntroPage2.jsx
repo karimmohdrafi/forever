@@ -2,6 +2,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./IntroPage2.css";
 
+const openingText =
+  "Finally........ mothaniki nuvvu vachaka....";
+
 const credits = [
   {
     id: 1,
@@ -56,13 +59,16 @@ const credits = [
 ];
 
 function IntroPage2({ onNext, onContinue }) {
+  const [showOpening, setShowOpening] = useState(true);
   const [currentCredit, setCurrentCredit] = useState(0);
   const [finished, setFinished] = useState(false);
+
   const audioRef = useRef(null);
+  const musicStartedRef = useRef(false);
 
   const nextPage = onNext || onContinue;
 
-  // Background music
+  // START MUSIC IMMEDIATELY WHEN PAGE OPENS
   useEffect(() => {
     const audio = audioRef.current;
 
@@ -71,57 +77,67 @@ function IntroPage2({ onNext, onContinue }) {
     audio.volume = 0.65;
     audio.loop = true;
 
-    const startMusic = () => {
-      audio.play().catch(() => {
-        // Browser autoplay restrictions may require user interaction.
-      });
-    };
+    const startMusic = async () => {
+      if (!audio || musicStartedRef.current) return;
 
-    startMusic();
+      try {
+        await audio.play();
+        musicStartedRef.current = true;
 
-    // Retry when the user first interacts with the page.
-    const retryMusic = () => {
-      if (audio.paused) {
-        audio.play().catch(() => {});
+        window.removeEventListener("pointerdown", startMusic);
+        window.removeEventListener("keydown", startMusic);
+        window.removeEventListener("touchstart", startMusic);
+      } catch (error) {
+        // Browser autoplay blocked.
+        // Retry after the first user interaction.
+        console.log("Waiting for user interaction to play music.");
       }
     };
 
-    window.addEventListener("pointerdown", retryMusic);
-    window.addEventListener("keydown", retryMusic);
+    // Attempt autoplay immediately
+    startMusic();
+
+    // Retry when user interacts with the page
+    window.addEventListener("pointerdown", startMusic);
+    window.addEventListener("keydown", startMusic);
+    window.addEventListener("touchstart", startMusic);
 
     return () => {
-      window.removeEventListener("pointerdown", retryMusic);
-      window.removeEventListener("keydown", retryMusic);
+      window.removeEventListener("pointerdown", startMusic);
+      window.removeEventListener("keydown", startMusic);
+      window.removeEventListener("touchstart", startMusic);
+
       audio.pause();
+      audio.currentTime = 0;
+      musicStartedRef.current = false;
     };
   }, []);
 
-  // Every credit stays on screen for exactly 3 seconds.
+  // OPENING MESSAGE FOR EXACTLY 7 SECONDS
   useEffect(() => {
-    if (finished) return;
+    const openingTimer = setTimeout(() => {
+      setShowOpening(false);
+    }, 7000);
 
-    const timer = setInterval(() => {
-      setCurrentCredit((previous) => {
-        if (previous >= credits.length - 1) {
-          clearInterval(timer);
-          setFinished(true);
-          return previous;
-        }
+    return () => clearTimeout(openingTimer);
+  }, []);
 
-        return previous + 1;
-      });
+  // START CREDITS IMMEDIATELY AFTER OPENING MESSAGE
+  useEffect(() => {
+    if (showOpening || finished) return;
+
+    const creditTimer = setTimeout(() => {
+      if (currentCredit === credits.length - 1) {
+        setFinished(true);
+      } else {
+        setCurrentCredit((previous) => previous + 1);
+      }
     }, 3000);
 
-    return () => clearInterval(timer);
-  }, [finished]);
+    return () => clearTimeout(creditTimer);
+  }, [showOpening, currentCredit, finished]);
 
   const handleLetsGo = () => {
-    const audio = audioRef.current;
-
-    if (audio && audio.paused) {
-      audio.play().catch(() => {});
-    }
-
     if (nextPage) {
       nextPage();
     }
@@ -129,6 +145,8 @@ function IntroPage2({ onNext, onContinue }) {
 
   return (
     <main className="intro2-page">
+
+      {/* BACKGROUND MUSIC */}
       <audio
         ref={audioRef}
         src={`${import.meta.env.BASE_URL}music/background-music12.mp3`}
@@ -137,7 +155,7 @@ function IntroPage2({ onNext, onContinue }) {
         preload="auto"
       />
 
-      {/* Cinematic background */}
+      {/* CINEMATIC BACKGROUND */}
       <div className="intro2-background">
         <div className="intro2-grain" />
 
@@ -158,9 +176,24 @@ function IntroPage2({ onNext, onContinue }) {
         ))}
       </div>
 
-      {/* Credit sequence */}
+      {/* MAIN CONTENT */}
       <section className="intro2-content">
-        {!finished ? (
+
+        {/* FIRST 7 SECONDS MESSAGE */}
+        {showOpening ? (
+          <div
+            className="intro2-credit intro2-emotional"
+            key="opening"
+          >
+            <div className="intro2-line" />
+
+            <h1>{openingText}</h1>
+
+            <div className="intro2-line intro2-line-bottom" />
+          </div>
+        ) : !finished ? (
+
+          /* 10 CREDITS */
           <div
             className={`intro2-credit intro2-${credits[currentCredit].type}`}
             key={currentCredit}
@@ -175,13 +208,12 @@ function IntroPage2({ onNext, onContinue }) {
 
             <div className="intro2-line intro2-line-bottom" />
           </div>
-        ) : (
-          <div className="intro2-ending">
-            <span className="intro2-ending-small">
-              YOUR NEXT CHAPTER STARTS NOW
-            </span>
 
-            <h1>LET'S GO</h1>
+        ) : (
+
+          /* FINAL SCREEN */
+          <div className="intro2-ending">
+            <h1>Finally</h1>
 
             <div className="intro2-ending-star">✦</div>
 
@@ -194,10 +226,11 @@ function IntroPage2({ onNext, onContinue }) {
             </button>
           </div>
         )}
+
       </section>
 
-      {/* Progress indicator */}
-      {!finished && (
+      {/* PROGRESS INDICATOR */}
+      {!showOpening && !finished && (
         <div className="intro2-progress">
           <span>
             {String(currentCredit + 1).padStart(2, "0")}
@@ -216,9 +249,11 @@ function IntroPage2({ onNext, onContinue }) {
         </div>
       )}
 
+      {/* FOOTER */}
       <div className="intro2-footer">
         A LITTLE STORY ABOUT SOMEONE SPECIAL
       </div>
+
     </main>
   );
 }

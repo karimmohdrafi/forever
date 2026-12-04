@@ -10,6 +10,9 @@ import IntroPage5 from "./pages/IntroPage5/IntroPage5";
 import IntroPage6 from "./pages/IntroPage6/IntroPage6";
 import IntroPage7 from "./pages/IntroPage7/IntroPage7";
 
+// STAR UNIVERSE
+import StarUniverse from "./pages/StarUniverse/StarUniverse";
+
 // OTHER PAGES
 import BirthdayPortal from "./pages/BirthdayPortal/BirthdayPortal";
 import BirthdayCountdown from "./pages/BirthdayCountdown/BirthdayCountdown";
@@ -46,7 +49,11 @@ function App() {
 
   const pages = [
     // 1
-    <IntroPage1 key="intro1" onNext={nextStep} onContinue={nextStep} />,
+    <IntroPage1
+      key="intro1"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 2
     <BirthdayPortal
@@ -57,73 +64,153 @@ function App() {
     />,
 
     // 3
-    <BirthdayCountdown key="countdown" onNext={nextStep} onContinue={nextStep} />,
+    <BirthdayCountdown
+      key="countdown"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 4
-    <Hype key="hype" onNext={nextStep} onContinue={nextStep} />,
+    <Hype
+      key="hype"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 5
-    <First key="first" onNext={nextStep} onContinue={nextStep} />,
+    <First
+      key="first"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 6
-    <IntroPage2 key="intro2" onNext={nextStep} onContinue={nextStep} />,
+    <IntroPage2
+      key="intro2-first"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 7
-    <Welcome key="welcome" onNext={nextStep} onContinue={nextStep} />,
+    <Welcome
+      key="welcome"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 8
-    <BirthdayWelcome key="birthdaywelcome" onNext={nextStep} onContinue={nextStep} />,
+    <BirthdayWelcome
+      key="birthdaywelcome"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 9
-    <LittleThings key="littlethings" onNext={nextStep} onContinue={nextStep} />,
+    <LittleThings
+      key="littlethings"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 10
-    <FlowerGarden key="flowergarden" onNext={nextStep} onContinue={nextStep} />,
+    <FlowerGarden
+      key="flowergarden"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 11
-    <JathakamIntro key="jathakamintro" onNext={nextStep} onContinue={nextStep} />,
+    <JathakamIntro
+      key="jathakamintro"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 12
-    <IntroPage3 key="intro3" onNext={nextStep} onContinue={nextStep} />,
+    <IntroPage3
+      key="intro3"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 13
-    <Step16 key="step16-1" onNext={nextStep} onContinue={nextStep} />,
+    <Step16
+      key="step16-1"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 14
-    <MemoryPuzzle key="memorypuzzle" onNext={nextStep} onContinue={nextStep} />,
+    <MemoryPuzzle
+      key="memorypuzzle"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 15
-    <FirstMemory key="firstmemory" onNext={nextStep} onContinue={nextStep} />,
+    <FirstMemory
+      key="firstmemory"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 16
-    <HeartLetter key="heartletter" onNext={nextStep} onContinue={nextStep} />,
+    <HeartLetter
+      key="heartletter"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 17
-    <Step16 key="step16-2" onNext={nextStep} onContinue={nextStep} />,
+    <Step16
+      key="step16-2"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 18
-    <BeautifulTimeline key="beautifultimeline" onNext={nextStep} onContinue={nextStep} />,
+    <BeautifulTimeline
+      key="beautifultimeline"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 19
-    <Step16 key="step16-3" onNext={nextStep} onContinue={nextStep} />,
+    <Step16
+      key="step16-3"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 20
-    <IntroPage6 key="intro6" onNext={nextStep} onContinue={nextStep} />,
+    <IntroPage6
+      key="intro6"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 21
-    <IntroPage7 key="intro7" onNext={nextStep} onContinue={nextStep} />,
+    <IntroPage7
+      key="intro7"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
-    // 22 - GIFT THAT WAITS AFTER INTRO 7
+    // 22
     <GiftThatWaits
       key="giftthatwaits"
       onNext={nextStep}
       onContinue={nextStep}
     />,
 
-    // 23 - MY GIFT
-    <MyGift key="mygift" onNext={nextStep} onContinue={nextStep} />,
+    // 23
+    <MyGift
+      key="mygift"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
-    // 24 - PHOTO MEMORIES
+    // 24
     <PhotoMemories
       key="photomemories"
       onNext={nextStep}
@@ -131,16 +218,46 @@ function App() {
     />,
 
     // 25
-    <IntroPage4 key="intro4" onNext={nextStep} onContinue={nextStep} />,
+    <IntroPage4
+      key="intro4"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
     // 26
-    <BirthdayWishStar key="birthdaywishstar" onNext={nextStep} onContinue={nextStep} />,
+    <BirthdayWishStar
+      key="birthdaywishstar"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
-    // 27
-    <IntroPage5 key="intro5" onNext={nextStep} onContinue={nextStep} />,
+    // 27 - INTRO PAGE 5
+    <IntroPage5
+      key="intro5"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
 
-    // 28
-    <FinalLoveNote key="finallovenote" onNext={nextStep} onContinue={nextStep} />,
+    // 28 - STAR UNIVERSE AFTER INTRO PAGE 5
+    <StarUniverse
+      key="staruniverse-after-intro5"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
+
+    // 29 - INTRO PAGE 2 AFTER STAR UNIVERSE
+    <IntroPage2
+      key="intro2-after-staruniverse"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
+
+    // 30 - FINAL PAGE
+    <FinalLoveNote
+      key="finallovenote"
+      onNext={nextStep}
+      onContinue={nextStep}
+    />,
   ];
 
   useEffect(() => {

@@ -329,7 +329,7 @@ function PhotoMemories({ onNext, onContinue }) {
                   ♡
                 </motion.div>
 
-                <h1>Happy Ha Oy!</h1>
+                <h1>Happy ha.... Kothi!</h1>
                 <p>Keep smiling, cutie ❤️</p>
               </motion.div>
             )}

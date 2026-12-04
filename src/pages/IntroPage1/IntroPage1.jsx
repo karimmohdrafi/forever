@@ -247,7 +247,7 @@ function IntroPage1({ onNext }) {
 
         <h1 className="welcome-heading">
           Welcome to the
-          <span>Enchanted Garden</span>
+          <span>Enchanted Universe</span>
         </h1>
 
         <div className="welcome-name-frame">
