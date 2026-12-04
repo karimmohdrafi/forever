@@ -85,11 +85,11 @@ function App() {
     />,
 
     // 6
-    <IntroPage2
-      key="intro2-first"
-      onNext={nextStep}
-      onContinue={nextStep}
-    />,
+    // <IntroPage2
+    //   key="intro2-first"
+    //   onNext={nextStep}
+    //   onContinue={nextStep}
+    // />,
 
     // 7
     <Welcome
